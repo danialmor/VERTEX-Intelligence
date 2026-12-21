@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERTEX Knowledge City</title>
+<style>
+:root{color-scheme:dark;--bg:#0e151d;--panel:#17212c;--panel2:#121d28;--text:#e5edf5;--muted:#9aadc1;--line:#304052;--accent:#77b7ff;--green:#74d7b1;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-size:14px}button,input,select,textarea{font:inherit}button,select,input[type=search],textarea{background:#1d2b39;border:1px solid #405367;color:var(--text);border-radius:8px}button{padding:10px 12px;cursor:pointer;font-weight:600}button:hover,button:focus-visible{border-color:var(--accent);outline:none}button.primary{background:#28598b;border-color:#457aac}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);gap:20px;flex-wrap:wrap}header h1{font-size:20px;letter-spacing:-.4px;margin:0}header p{color:var(--muted);font-size:12px;margin:4px 0 0}.brand{display:flex;align-items:center;gap:12px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#2c5e95,#1b314d);display:grid;place-items:center;font-size:21px;font-weight:750;color:#cdeaff}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 24px;border-bottom:1px solid var(--line);color:#bfcedc;font-size:12px;line-height:1.55}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 24px}.stat{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:13px 15px}.stat strong{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;display:block;margin-bottom:3px}.stat span{color:var(--muted);font-size:12px}.workspace{margin:0 24px 24px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:14px}.map-panel,.detail{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}.panel-heading{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.panel-heading h2{margin:0;font-size:16px}.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;align-items:center}.controls input{padding:9px 10px;flex:1;min-width:150px}.controls select{padding:9px;min-width:148px;max-width:100%}.controls button{white-space:nowrap}.map-scroll{overflow:auto;background:radial-gradient(circle at 50% 40%,#1c2a3a,#101a25 75%);max-height:70vh;min-height:320px}.map-scroll>svg{display:block;width:100%;height:auto;min-width:650px}.district-bg{fill:#1b2b3a;stroke:#354657;stroke-width:1}.district-title{fill:#a8bed3;font-size:13px;font-weight:600}.node-rect{fill:#233748;stroke:#4a6074;stroke-width:1.2}.node{cursor:pointer;outline:none}.node text{fill:#edf5ff;font-size:12px;font-weight:600;pointer-events:none}.node .node-status{fill:#afc3d6;font-size:10px;font-weight:400}.node:hover .node-rect,.node:focus .node-rect{stroke:#90c7ff;stroke-width:2}.node.selected .node-rect{stroke:#8fc6ff;stroke-width:2.5;fill:#234867}.node.affected .node-rect{stroke:#ecc57c;stroke-width:2;fill:#413927}.link{fill:none;stroke:#68849f;stroke-width:1.5;opacity:.55}.link.proposed{stroke-dasharray:6 5}.link.highlight{stroke:#ecc57c;opacity:1;stroke-width:2.4}.legend{display:flex;gap:16px;padding:12px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.line-example{width:25px;height:0;border-top:2px solid #91abc5;display:inline-block;vertical-align:middle;margin-right:6px}.dashed{border-top-style:dashed}.detail-content{padding:18px}.detail h3{margin:0 0 10px;font-size:22px;letter-spacing:-.4px}.detail h4{font-size:13px;color:#c4d6e8;margin:19px 0 7px}.detail p{line-height:1.55;margin:8px 0;color:#cedbe9}.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#23384e;color:#a8d7ff;font-size:11px;font-weight:600}.tag.impact{background:#403726;color:#edcc88}.detail ol{padding-left:22px;margin:8px 0;line-height:1.65;color:#d9e5ef}.relation{display:block;text-align:left;width:100%;font-weight:400;margin:6px 0;line-height:1.45;padding:9px;background:var(--panel2)}.relation strong{font-size:12px}.relation small{display:block;color:var(--muted);font-size:11px}.evidence{background:#111c28;border:1px solid #2d4051;padding:10px;border-radius:8px;font-size:12px;color:#c4d2e0;line-height:1.5}.impact-list{margin-top:8px}.edit{border-top:1px solid var(--line);padding-top:13px;margin-top:18px}.edit label{display:block;margin:10px 0 5px;color:var(--muted);font-size:12px}.edit select,.edit textarea{width:100%;padding:8px}.edit textarea{min-height:100px;resize:vertical}.edit button{margin-top:9px}.no-results{padding:20px;color:var(--muted)}footer{font-size:12px;line-height:1.5;color:var(--muted);padding:0 24px 18px}.message{color:var(--green);font-size:12px;min-height:18px;margin-top:8px}.message.error{color:#ffb1b1}#file{display:none}.hide{display:none}dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);width:min(440px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#0009}dialog h2{margin:0 0 15px;font-size:18px}dialog label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}dialog input,dialog select,dialog textarea{width:100%;padding:9px;border:1px solid #405367;border-radius:8px;background:#1d2b39;color:var(--text)}dialog textarea{min-height:75px}dialog .actions{margin-top:16px;justify-content:flex-end}
+@media(min-width:1450px){.workspace{grid-template-columns:minmax(0,2fr) minmax(360px,1fr)}}
+@media(max-width:850px){header,.notice{padding-left:14px;padding-right:14px}.stats{margin:12px 14px;grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr;margin:0 14px 14px}.map-scroll{max-height:60vh}.detail-content{padding:14px}footer{padding:0 14px 15px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo" aria-hidden="true">V</div><div><h1>Knowledge City</h1><p>VERTEX Intelligence · Topic & dependency registry</p></div></div><div class="actions"><button id="new-topic">New topic</button><button id="new-link">New link</button><button id="import">Import register</button><button id="export" class="primary">Export register</button><input id="file" type="file" accept=".json,application/json"></div></header>
+<div id="notice" class="notice"></div>
+<section class="stats" aria-label="Registry overview"><div class="stat"><strong id="topic-count">0</strong><span>Topics</span></div><div class="stat"><strong id="edge-count">0</strong><span>Relationships</span></div><div class="stat"><strong id="district-count">0</strong><span>Districts</span></div><div class="stat"><strong id="review-count">0</strong><span>Review needed</span></div></section>
+<main class="workspace"><section class="map-panel"><div class="panel-heading"><h2>Topic map</h2><span class="tag" id="scope"></span></div><div class="controls"><input type="search" id="search" placeholder="Search topics…" aria-label="Search topics"><select id="district" aria-label="Filter by district"><option value="">All districts</option></select><button id="impact">Show change impact</button></div><div class="map-scroll" id="map"></div><div class="legend"><span><i class="line-example"></i>Defined scope</span><span><i class="line-example dashed"></i>Proposed relationship</span><span><i class="line-example" style="border-color:#ecc57c"></i>Potential impact</span></div></section><aside class="detail"><div class="panel-heading"><h2>Topic record</h2><span id="selection-tag" class="tag">Select a topic</span></div><div id="detail" class="detail-content"></div></aside></main>
+<footer>Relationships are directional planning links, not evidence that integrations work. Imported records stay in this page's memory; export a new JSON file to retain edits. No network calls, telemetry or automatic synchronization.</footer>
+<dialog id="topic-dialog"><form id="topic-form"><h2>Add topic</h2><label for="topic-name">Topic name</label><input id="topic-name" maxlength="80" required><label for="topic-district">District</label><input id="topic-district" list="district-options" maxlength="40" required><datalist id="district-options"></datalist><label for="topic-summary">Goal / scope</label><textarea id="topic-summary" required></textarea><label for="topic-plan">Execution steps (one per line)</label><textarea id="topic-plan" required></textarea><label for="topic-evidence">Evidence / source</label><textarea id="topic-evidence" required></textarea><div class="actions"><button type="button" id="cancel-topic">Cancel</button><button class="primary" type="submit">Add topic</button></div></form></dialog>
+<dialog id="link-dialog"><form id="link-form"><h2>Add relationship</h2><label for="link-source">From</label><select id="link-source" required></select><label for="link-target">To (downstream topic)</label><select id="link-target" required></select><label for="link-kind">Relationship evidence</label><select id="link-kind"><option value="proposed">Proposed / needs validation</option><option value="defined">Defined scope / requirement</option></select><label for="link-label">Relationship / reason</label><textarea id="link-label" required></textarea><div class="message error" id="link-error" role="status"></div><div class="actions"><button type="button" id="cancel-link">Cancel</button><button class="primary" type="submit">Add relationship</button></div></form></dialog>
+<script id="seed-data" type="application/json">{
+  "version": "0.1.0",
+  "updated": "2026-12-21",
+  "scope": "Public project map",
+  "nodes": [
+    {
+      "id": "intelligence",
+      "name": "VERTEX Intelligence",
+      "district": "Intelligence",
+      "summary": "Central intelligence and automation platform.",
+      "plan": [
+        "Define knowledge schema",
+        "build dependency map",
+        "audit integrations",
+        "track evidence before declaring completion."
+      ],
+      "repo": "https://github.com/danialmor/VERTEX-Intelligence",
+      "status": "Repository verified",
+      "evidence": "Public repository verified on 2026-12-21; README describes AI and intelligent automation."
+    },
+    {
+      "id": "vertex",
+      "name": "VERTEX Platform",
+      "district": "Engineering",
+      "summary": "Construction and project intelligence platform.",
+      "plan": [
+        "Review real product capabilities",
+        "Validate project-control modules",
+        "Document tested releases"
+      ],
+      "repo": "https://github.com/danialmor/VERTEX",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "msp",
+      "name": "MSP BI",
+      "district": "Engineering",
+      "summary": "Microsoft Project reporting, project controls and visualization.",
+      "plan": [
+        "Audit dashboard metrics and source mapping",
+        "Verify plugin synchronization",
+        "Document forecast and recovery assumptions"
+      ],
+      "repo": "https://github.com/danialmor/MSP-BI",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "construction",
+      "name": "Construction 3D",
+      "district": "Engineering",
+      "summary": "Configurable construction visualization and progress representation.",
+      "plan": [
+        "Review model configuration and layers",
+        "Test model visibility and progress states",
+        "Validate linked project records"
+      ],
+      "repo": "https://github.com/danialmor/VERTEX-Configurable-Construction",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "design",
+      "name": "Design System",
+      "district": "Development",
+      "summary": "Responsive design system and reusable UI patterns.",
+      "plan": [
+        "Audit responsive prototypes",
+        "Organize reusable themes and components",
+        "Test phone, tablet and desktop layouts"
+      ],
+      "repo": "https://github.com/danialmor/VERTEX-HTML-Design-System",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "theme",
+      "name": "Shared Theme",
+      "district": "Development",
+      "summary": "Potential shared theme and design asset infrastructure.",
+      "plan": [
+        "Inspect repository and ownership of components",
+        "Identify reusable tokens",
+        "Confirm consumers before integration"
+      ],
+      "repo": "https://github.com/danialmor/theme",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "aide",
+      "name": "AIDE",
+      "district": "Development",
+      "summary": "Related software development workstream; scope needs verification.",
+      "plan": [
+        "Review README and active branches",
+        "Identify interface contracts",
+        "Confirm dependencies"
+      ],
+      "repo": "https://github.com/danialmor/aide",
+      "status": "Repository verified",
+      "evidence": "Public repository existence and visibility verified on 2026-12-21; current implementation and integration not audited."
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge City",
+      "district": "Knowledge",
+      "summary": "Cross-topic knowledge and execution registry.",
+      "plan": [
+        "Register verified topics",
+        "Maintain typed dependency edges",
+        "Record impact of revisions",
+        "Validate outcomes against evidence"
+      ],
+      "repo": null,
+      "status": "Prototype",
+      "evidence": "Conversation-derived scope; implementation not audited."
+    }
+  ],
+  "edges": [
+    {
+      "source": "knowledge",
+      "target": "intelligence",
+      "label": "Knowledge supports intelligence",
+      "kind": "proposed"
+    },
+    {
+      "source": "intelligence",
+      "target": "vertex",
+      "label": "Potential intelligence integration",
+      "kind": "proposed"
+    },
+    {
+      "source": "msp",
+      "target": "vertex",
+      "label": "Project-control capability",
+      "kind": "proposed"
+    },
+    {
+      "source": "construction",
+      "target": "vertex",
+      "label": "Potential progress visualization",
+      "kind": "proposed"
+    },
+    {
+      "source": "theme",
+      "target": "design",
+      "label": "Potential reusable tokens",
+      "kind": "proposed"
+    },
+    {
+      "source": "design",
+      "target": "vertex",
+      "label": "Potential shared UI patterns",
+      "kind": "proposed"
+    },
+    {
+      "source": "design",
+      "target": "intelligence",
+      "label": "Potential interface templates",
+      "kind": "proposed"
+    },
+    {
+      "source": "intelligence",
+      "target": "aide",
+      "label": "Potential automation coordination",
+      "kind": "proposed"
+    }
+  ],
+  "note": "Repository verified means existence only. Defined edges reflect known requirements, not audited integrations. Proposed edges require validation. This is a selective topic inventory, not an export of all conversations."
+}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let data=JSON.parse($('seed-data').textContent), selected='knowledge', showImpact=false;
+const palette={Intelligence:'#74d7b1',Engineering:'#77b7ff',Development:'#bd9ae8',Knowledge:'#a5b6c7',Business:'#efc179',Career:'#e39d9d'};
+const statuses=['Repository verified','Review needed','Prototype','Managed workflow','Planned','In progress','Blocked','Verified complete'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validate(d){
+ if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges)||!d.nodes.length||d.nodes.length>100||d.edges.length>500)throw Error('Register must contain 1–100 topics and at most 500 relationships.');
+ const ids=new Set();
+ for(const n of d.nodes){if(!n||typeof n.id!=='string'||!n.id||ids.has(n.id)||typeof n.name!=='string'||typeof n.district!=='string'||typeof n.summary!=='string'||!Array.isArray(n.plan)||n.plan.some(p=>typeof p!=='string')||typeof n.evidence!=='string'||typeof n.status!=='string')throw Error('Invalid topic record.');ids.add(n.id)}
+ for(const e of d.edges){if(!e||!ids.has(e.source)||!ids.has(e.target)||!['defined','proposed'].includes(e.kind)||typeof e.label!=='string')throw Error('Invalid relationship or missing topic.')}
+ return d;
+}
+function related(id){const seen=new Set([id]),queue=[id],hits=[];while(queue.length){const a=queue.shift();for(const e of data.edges.filter(x=>x.source===a)){if(!seen.has(e.target)){seen.add(e.target);queue.push(e.target);hits.push(e.target)}}}return new Set(hits)}
+function setMeta(){
+ $('topic-count').textContent=data.nodes.length;$('edge-count').textContent=data.edges.length;
+ $('district-count').textContent=new Set(data.nodes.map(n=>n.district)).size;$('review-count').textContent=data.nodes.filter(n=>n.status==='Review needed').length;
+ $('scope').textContent=data.scope||'Imported register';$('notice').textContent=(data.note||'Review all records before acting.')+' · Register date: '+(data.updated||'Unknown');
+ const prev=$('district').value; $('district').replaceChildren(new Option('All districts',''));
+ [...new Set(data.nodes.map(n=>n.district))].forEach(d=>$('district').add(new Option(d,d)));if([...$('district').options].some(o=>o.value===prev))$('district').value=prev;
+}
+function shorten(t,max=25){return t.length>max?t.slice(0,max-1)+'…':t}
+function renderMap(){
+ let q=$('search').value.toLowerCase(), district=$('district').value;
+ let visible=data.nodes.filter(n=>(!district||n.district===district)&&(!q||[n.name,n.district,n.summary].some(s=>s.toLowerCase().includes(q))));
+ if(!visible.length){$('map').innerHTML='<div class="no-results">No matching topics.</div>';return}
+ let groups=[...new Set(visible.map(n=>n.district))], positions=new Map(), portions=[], cols=groups.length===1?1:groups.length===2?2:3, width=cols*294+24, y=18;
+ for(let row=0;row<Math.ceil(groups.length/cols);row++){
+  let current=groups.slice(row*cols,row*cols+cols),h=Math.max(...current.map(g=>visible.filter(n=>n.district===g).length))*69+54;
+  current.forEach((g,c)=>{let x=18+c*294,items=visible.filter(n=>n.district===g);portions.push('<rect class="district-bg" x="'+x+'" y="'+y+'" width="278" height="'+h+'" rx="13"/><circle cx="'+(x+18)+'" cy="'+(y+22)+'" r="4" fill="'+(palette[g]||'#a5b6c7')+'"/><text class="district-title" x="'+(x+30)+'" y="'+(y+27)+'">'+esc(g)+'</text>');items.forEach((n,i)=>positions.set(n.id,{x:x+14,y:y+43+i*69,w:250,h:53}))});y+=h+24;
+ }
+ const impacted=showImpact?related(selected):new Set();
+ let links=data.edges.filter(e=>positions.has(e.source)&&positions.has(e.target)).map(e=>{
+  let a=positions.get(e.source),b=positions.get(e.target),ax=a.x+a.w/2,ay=a.y+a.h/2,bx=b.x+b.w/2,by=b.y+b.h/2;
+  let sx=ax,sy=ay,tx=bx,ty=by;
+  if(Math.abs(bx-ax)>40){sx=bx>ax?a.x+a.w:a.x;tx=bx>ax?b.x:b.x+b.w}else{sy=by>ay?a.y+a.h:a.y;ty=by>ay?b.y:b.y+b.h}
+  let highlight=showImpact&&(e.source===selected||impacted.has(e.source))&&impacted.has(e.target), mid=(sx+tx)/2;
+  let path=Math.abs(bx-ax)>40?'M'+sx+' '+sy+' C'+mid+' '+sy+' '+mid+' '+ty+' '+tx+' '+ty:'M'+sx+' '+sy+' Q'+(sx+42)+' '+((sy+ty)/2)+' '+tx+' '+ty;
+  return '<path class="link '+e.kind+(highlight?' highlight':'')+'" marker-end="url(#'+(highlight?'arrowImpact':'arrow')+')" d="'+path+'"><title>'+esc(e.label)+'</title></path>'
+ }).join('');
+ let nodes=visible.map(n=>{let p=positions.get(n.id);return '<g class="node '+(n.id===selected?' selected':'')+(impacted.has(n.id)?' affected':'')+'" tabindex="0" role="button" aria-label="'+esc(n.name)+'" data-node="'+esc(n.id)+'"><rect class="node-rect" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="9"/><rect x="'+(p.x+8)+'" y="'+(p.y+10)+'" width="3" height="33" rx="1.5" fill="'+(palette[n.district]||'#a5b6c7')+'"/><text x="'+(p.x+19)+'" y="'+(p.y+21)+'">'+esc(shorten(n.name,32))+'</text><text class="node-status" x="'+(p.x+19)+'" y="'+(p.y+39)+'">'+esc(shorten(n.status,30))+'</text></g>'}).join('');
+ $('map').innerHTML='<svg role="group" aria-label="Interactive topic map" viewBox="0 0 '+width+' '+y+'"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6Z" fill="#8099b1"/></marker><marker id="arrowImpact" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6Z" fill="#ecc57c"/></marker></defs>'+portions.join('')+links+nodes+'</svg>';
+ $('map').querySelectorAll('[data-node]').forEach(n=>{n.onclick=()=>choose(n.dataset.node);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(n.dataset.node)}}});
+}
+function repoLink(s){try{let u=new URL(s);return u.protocol==='https:'&&u.hostname==='github.com'?'<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a>':''}catch{return ''}}
+function renderDetail(){
+ let n=data.nodes.find(n=>n.id===selected);if(!n){$('detail').textContent='Select a topic on the map.';return}
+ $('selection-tag').textContent=n.district;
+ let relations=data.edges.filter(e=>e.source===n.id||e.target===n.id);
+ let rels=relations.map(e=>{let next=data.nodes.find(t=>t.id===(e.source===n.id?e.target:e.source));return '<button class="relation" data-related="'+esc(next.id)+'"><strong>'+esc(e.source===n.id?'To: ':'From: ')+esc(next.name)+'</strong><small>'+esc(e.label)+' · '+esc(e.kind)+'</small></button>'}).join('');
+ let hits=[...related(n.id)].map(id=>data.nodes.find(v=>v.id===id));
+ $('detail').innerHTML='<span class="tag">'+esc(n.status)+'</span><h3>'+esc(n.name)+'</h3><p>'+esc(n.summary)+'</p>'+repoLink(n.repo)+'<h4>Execution plan</h4><ol>'+n.plan.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ol><h4>Evidence & status</h4><div class="evidence">'+esc(n.evidence)+'</div><h4>Related topics ('+relations.length+')</h4>'+(rels||'<p>No recorded links yet.</p>')+(showImpact?'<h4>Downstream impact · '+hits.length+'</h4><p>Potential affected topics; confirm actual dependencies before changing anything.</p><div class="impact-list">'+(hits.map(v=>'<button class="relation" data-related="'+esc(v.id)+'">'+esc(v.name)+'</button>').join('')||'No recorded downstream topics.')+'</div>':'')+'<div class="edit"><h4>Update record</h4><label for="status-edit">Status</label><select id="status-edit">'+[...new Set([...statuses,n.status])].map(s=>'<option '+(s===n.status?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select><label for="plan-edit">Execution steps (one per line)</label><textarea id="plan-edit">'+esc(n.plan.join('\n'))+'</textarea><label for="evidence-edit">Evidence / latest decision</label><textarea id="evidence-edit">'+esc(n.evidence)+'</textarea><button class="primary" id="save-edit">Apply local update</button><div class="message" role="status" id="edit-message"></div></div>';
+ $('detail').querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>choose(b.dataset.related));
+ $('save-edit').onclick=()=>{let newStatus=$('status-edit').value,plan=$('plan-edit').value.split('\n').map(s=>s.trim()).filter(Boolean),evidence=$('evidence-edit').value.trim();if(!plan.length||!evidence||newStatus==='Verified complete'&&evidence===n.evidence&&n.status!=='Verified complete'){$('edit-message').textContent='Provide execution steps and new verification evidence for completion.';$('edit-message').classList.add('error');return}if(newStatus===n.status&&JSON.stringify(plan)===JSON.stringify(n.plan)&&evidence===n.evidence){$('edit-message').textContent='No changes.';return}data.history??=[];data.history.push({topic:n.id,at:new Date().toISOString(),before:{status:n.status,plan:n.plan,evidence:n.evidence},after:{status:newStatus,plan,evidence},potentialImpact:[...related(n.id)]});Object.assign(n,{status:newStatus,plan,evidence});data.updated=new Date().toISOString().slice(0,10);showImpact=true;setMeta();render();$('edit-message').textContent='Updated in memory. Review downstream impact and export to preserve.';};
+}
+function choose(id){selected=id;render()}
+function render(){$('impact').textContent=showImpact?'Hide change impact':'Show change impact';$('impact').setAttribute('aria-pressed',String(showImpact));renderMap();renderDetail()}
+$('search').addEventListener('input',renderMap);$('district').addEventListener('change',renderMap);$('impact').onclick=()=>{showImpact=!showImpact;render()};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2e6)throw Error('File exceeds 2 MB.');let next=validate(JSON.parse(await f.text()));if(data.history?.length&&!confirm('Replace the current in-memory register? Export edits first if you need them.'))return;data=next;selected=data.nodes[0].id;showImpact=false;$('search').value='';$('district').value='';setMeta();render()}catch(err){alert('Cannot import: '+err.message)}finally{e.target.value=''}};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='VERTEX-Knowledge-City-Register.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+function recordHistory(entry){data.history??=[];data.history.push({...entry,at:new Date().toISOString()});data.updated=new Date().toISOString().slice(0,10)}
+$('new-topic').onclick=()=>{$('topic-form').reset();$('district-options').replaceChildren(...[...new Set(data.nodes.map(n=>n.district))].map(d=>new Option(d)));$('topic-dialog').showModal()};
+$('cancel-topic').onclick=()=>$('topic-dialog').close();
+$('topic-form').onsubmit=e=>{e.preventDefault();if(data.nodes.length>=100){alert('Register limit: 100 topics.');return}const name=$('topic-name').value.trim(),district=$('topic-district').value.trim(),summary=$('topic-summary').value.trim(),plan=$('topic-plan').value.split('\n').map(s=>s.trim()).filter(Boolean),evidence=$('topic-evidence').value.trim();if(!name||!district||!summary||!plan.length||!evidence){alert('Complete every field.');return}let base=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'topic',id=base,i=2;while(data.nodes.some(n=>n.id===id))id=base+'-'+i++;data.nodes.push({id,name,district,summary,plan,evidence,status:'Planned',repo:null});recordHistory({topic:id,type:'topic-created'});$('topic-dialog').close();$('search').value='';$('district').value='';setMeta();choose(id)};
+$('new-link').onclick=()=>{if(data.nodes.length<2){alert('Add at least two topics.');return}$('link-form').reset();for(let key of ['link-source','link-target'])$(key).replaceChildren(...data.nodes.map(n=>new Option(n.name,n.id)));$('link-source').value=selected;$('link-target').value=data.nodes.find(n=>n.id!==selected)?.id||'';$('link-error').textContent='';$('link-dialog').showModal()};
+$('cancel-link').onclick=()=>$('link-dialog').close();
+$('link-form').onsubmit=e=>{e.preventDefault();let source=$('link-source').value,target=$('link-target').value,kind=$('link-kind').value,label=$('link-label').value.trim();if(source===target||!label||data.edges.length>=500||data.edges.some(x=>x.source===source&&x.target===target&&x.label===label)){$('link-error').textContent='Use different topics and a unique relationship; maximum 500 links.';return}data.edges.push({source,target,kind,label});recordHistory({type:'relationship-created',source,target,kind,label});$('link-dialog').close();showImpact=true;setMeta();choose(source)};
+validate(data);setMeta();render();
+</script>
+</body></html>
