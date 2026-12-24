@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>VERTEX Intelligence · Capability Registry</title>
+<link id="vi15Favicon" rel="icon" type="image/svg+xml" href="../../branding/dark.svg?brand=15-v1"><link rel="apple-touch-icon" sizes="180x180" href="../../branding/icon-180.png?brand=15-v1">
+<link rel="stylesheet" href="../workspace.css"><link rel="stylesheet" href="registry.css">
+</head><body>
+<header class="top"><img id="vi15Identity" src="../../branding/dark.svg?brand=15-v1" width="38" height="38" alt="VERTEX Intelligence 15">
+<div class="title"><b>VERTEX Intelligence</b><small>AI Core · Registry</small></div>
+<a class="pill" href="../">AI Core</a><a class="pill" href="../../lab/">Connector Lab</a>
+<button type="button" class="circle" id="direction" aria-label="Switch layout to right-to-left" title="Switch layout direction">⇄</button><button type="button" class="circle" id="theme" aria-label="Switch theme" title="Switch theme">☀</button></header>
+<main class="registry-main"><div class="registry-shell">
+<section class="intro panel"><span class="tag">Synthetic · read only</span><p class="eyebrow">Capabilities / Registry</p><h1>Tools, connectors &amp; providers</h1>
+<p class="lead">Inspect what the local demo can actually do, what remains unconnected, and the evidence behind each readiness state. The registry does not contact production systems, external providers or microphones.</p><p class="muted">A successful fixture check is not a live authentication or service-health check.</p></section>
+<section class="filters panel" aria-label="Registry filters"><label>Category<select id="kind"><option value="all">All categories</option><option value="connector">Connectors</option><option value="tool">Tools</option><option value="provider">Providers</option><option value="voice">Voice</option></select></label>
+<label>Readiness<select id="status"><option value="all">All readiness states</option><option value="demo-available">Demo available</option><option value="demo-check-failed">Demo check failed</option><option value="not-connected">Not connected</option><option value="not-configured">Not configured</option><option value="unavailable">Unavailable</option></select></label>
+<label>Operation scope<select id="operation"><option value="all">All operations</option><option value="project.progress">Project progress</option><option value="portfolio.summary">Portfolio summary</option><option value="none">No operation</option></select></label>
+<label>Search labels or sources<input id="search" type="search" autocomplete="off" placeholder="Filter catalog"></label>
+<button id="clear" type="button">Clear filters</button><button id="recheck" type="button">Recheck local fixture</button></section>
+<p id="count" role="status" aria-live="polite"></p><div id="entries" class="registry-grid"></div>
+<p class="muted endnote">No credential fields, network requests, real tenant data, analytics or persistent state. Production connection and provider readiness require separate authorized integration and validation.</p>
+</div></main><script type="module" src="registry.mjs"></script></body></html>

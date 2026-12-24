@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {buildRegistry,filterRegistry} from './catalog.mjs';
+import {connector} from '../../lab/connector.js';
+let n=0;const ck=v=>{assert.ok(v);n++};let a=buildRegistry();
+ck(a.length===6);ck(a.filter(x=>x.status==='demo-available').length===3);ck(a.find(x=>x.id==='production-pc').status==='not-connected');ck(a.find(x=>x.id==='provider').status==='not-configured');ck(a.find(x=>x.id==='voice').status==='unavailable');
+ck(filterRegistry(a,{kind:'tool'}).length===2);ck(filterRegistry(a,{status:'not-connected'}).length===1);ck(filterRegistry(a,{operation:'project.progress'}).length===3);ck(filterRegistry(a,{operation:'none'}).length===2);ck(filterRegistry(a,{text:'revision'}).length===3);ck(filterRegistry(a,{text:'not-a-match'}).length===0);ck(filterRegistry(a,{kind:'tool',operation:'portfolio.summary'}).length===1);
+let b=buildRegistry(()=>{throw Error('fail')});ck(b.filter(x=>x.status==='demo-check-failed').length===3);ck(b.find(x=>x.id==='production-pc').status==='not-connected');ck(!JSON.stringify(b).includes('revision demo-1'));
+let c=buildRegistry(()=>({ok:true,status:200,mode:'live'}));ck(c.filter(x=>x.status==='demo-check-failed').length===3);
+a[0].scope.push('write');ck(!buildRegistry()[0].scope.includes('write'));ck(!a.filter(x=>x.kind==='provider').some(x=>x.evidenceLink));ck(a.find(x=>x.id==='production-pc').evidenceLink==='https://github.com/danialmor/VERTEX/commit/18843e7781241956057376d16a38a8b1428f2a3d');ck(a.find(x=>x.id==='production-pc').evidence.includes('32 synthetic tests')&&a.find(x=>x.id==='production-pc').evidence.includes('10 actual loopback HTTP'));
+const badPortfolio=buildRegistry((profile,q)=>q.operation==='portfolio.summary'?{ok:true,status:200,mode:'synthetic',result:[]}:connector(profile,q));ck(badPortfolio.find(x=>x.id==='progress').status==='demo-available');ck(badPortfolio.find(x=>x.id==='portfolio').status==='demo-check-failed');ck(badPortfolio.find(x=>x.id==='fixture').status==='demo-check-failed');
+const leaked=buildRegistry((profile,q)=>{const r=connector(profile,q);if(!r.ok)return {...r,result:{}};return r});ck(leaked.filter(x=>x.status==='demo-check-failed').length===3);
+console.log(n+' registry checks passed');
