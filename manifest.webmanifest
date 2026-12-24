@@ -1,0 +1,25 @@
+{
+  "name": "VERTEX Intelligence",
+  "short_name": "Intelligence",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#091323",
+  "theme_color": "#091323",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "branding/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "branding/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
