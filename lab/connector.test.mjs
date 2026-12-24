@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {connector as c} from './connector.js';
+const q=(id)=>({operation:'project.progress',projectId:id});
+let r=c('reader-a',q('SAMPLE-A1'));
+assert.equal(r.ok,true);assert.equal(r.status,200);assert.equal(r.result.variancePoints,-9);assert.equal(r.result.evidence.source,'synthetic-project-control');assert.equal(r.result.evidence.revision,'demo-1');
+assert.deepEqual(c('reader-a',q('SAMPLE-A2')),c('reader-a',q('SAMPLE-B1')));
+assert.deepEqual(c('reader-a',q('UNKNOWN')),c('reader-a',q('SAMPLE-B1')));assert.equal(c('reader-a',q('SAMPLE-B1')).status,404);
+assert.equal(c('no-access',q('SAMPLE-A1')).status,403);assert.equal(c('__proto__',q('SAMPLE-A1')).status,401);assert.equal(c(null,q('SAMPLE-A1')).status,401);
+assert.equal(c('reader-a',{...q('SAMPLE-A1'),tenant:'synthetic-b'}).status,400);assert.equal(c('reader-a',{...q('SAMPLE-A1'),role:'admin'}).status,400);assert.equal(c('reader-a',{operation:'project.update'}).status,400);
+assert.equal(c('reader-a',{operation:'portfolio.summary'}).result.length,1);
+assert.equal(c('portfolio-a',{operation:'portfolio.summary'}).result.length,2);
+assert.deepEqual(c('reader-b',{operation:'portfolio.summary'}).result.map(r=>r.projectId),['SAMPLE-B1']);
+assert.equal(JSON.stringify(c('reader-a',{operation:'portfolio.summary'})).includes('SAMPLE-B1'),false);
+for(const query of [null,[],{}, {operation:'project.progress'},{operation:'portfolio.summary',projectId:'SAMPLE-A1'}])assert.equal(c('reader-a',query).status,400);
+console.log('23 synthetic assertions passed.');
