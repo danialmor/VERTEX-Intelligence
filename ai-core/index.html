@@ -13,7 +13,7 @@
 <header class="top">
 <button class="circle" id="sideToggle" aria-label="Toggle conversations" aria-controls="sidebar" aria-expanded="true">☰</button>
 <img id="vi15Identity" src="../branding/dark.svg?brand=15-v1" width="38" height="38" alt="VERTEX Intelligence 15">
-<div class="title"><b>VERTEX Intelligence</b><small>AI Core · synthetic preview</small></div>
+<div class="title"><b>VERTEX Intelligence</b><small>AI Core · <button type="button" class="version" id="version" aria-controls="releases" aria-expanded="false">v0.3.0</button></small></div>
 <a class="pill" href="../">Kinetic</a><a class="pill" href="../lab/">Connector Lab</a><a class="pill" href="registry/">Registry</a>
 <button class="circle" id="direction" aria-label="Switch layout to right-to-left" title="Switch layout direction">⇄</button>
 <button class="circle" id="theme" aria-label="Switch theme" title="Switch theme">☀</button>
@@ -23,10 +23,27 @@
 <div class="side-head"><h2>Conversations</h2><button id="new" type="button">＋ New conversation</button></div>
 <label class="profile">Synthetic demo profile<select id="profile"></select></label>
 <div id="history" class="history" aria-label="Conversation history"></div>
+<details id="archive" class="archive">
+<summary>Backup &amp; restore</summary>
+<p>Command-only backup for this synthetic profile. Export before replacing its history.</p>
+<button id="export" type="button">Download demo backup</button>
+<label class="archive-label">Choose a demo backup<input id="backupFile" type="file" accept=".json,application/json"></label>
+<label class="archive-label" for="backupPaste">Or paste a synthetic backup</label>
+<textarea id="backupPaste" rows="2" maxlength="65536" placeholder="JSON backup only"></textarea>
+<button id="reviewBackup" type="button">Review backup</button>
+<p id="backupStatus" role="status" aria-live="polite"></p>
+<div id="backupConfirm" hidden><button id="restore" type="button">Replace this profile’s demo history</button><button id="cancelBackup" type="button" class="quiet">Cancel restore</button></div>
+</details>
 <button id="reset" type="button" class="quiet">Clear this profile’s demo history</button>
-<small>History stays in this page only and disappears on refresh. Do not enter private information.</small>
+<small>History stays in this page only and disappears on refresh unless you export a demo backup. Do not enter private information.</small>
 </aside>
 <main class="panel main">
+<section id="releases" class="release-panel" hidden aria-label="AI Core version history">
+<div class="release-head"><h2>AI Core preview history</h2><button id="closeReleases" type="button" class="quiet">Close</button></div>
+<p><b>v0.3.0</b> · Profile-only command backup, review and restore; version history.</p>
+<p><b>v0.2.0</b> · Capability registry and honest readiness states.</p>
+<p><b>v0.1.0</b> · Synthetic read-only workspace, conversations, theme and direction.</p>
+</section>
 <div class="notice"><span class="tag">Synthetic · read only</span><span>No real project data, AI provider, account connection or voice access.</span></div>
 <div class="log" id="log" aria-live="polite">
 <section id="welcome" class="welcome">
